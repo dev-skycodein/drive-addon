@@ -1,0 +1,47 @@
+{
+  "timeZone": "Asia/Kolkata",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      {
+        "userSymbol": "People",
+        "serviceId": "peopleapi",
+        "version": "v1"
+      },
+      {
+        "userSymbol": "Drive",
+        "serviceId": "drive",
+        "version": "v2"
+      }
+    ]
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/userinfo.profile",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/drive.addons.metadata.readonly",
+    "https://www.googleapis.com/auth/drive.file"
+  ],
+  "urlFetchWhitelist": [
+    "https://app.getsharedcontacts.com/"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Shared Contacts for Google Drive™",
+      "logoUrl": "https://gmailaddon.gmailsharedcontacts.com/images/ao-logo-addon-3x.png",
+      "homepageTrigger": {
+        "runFunction": "buildHomepage"
+      },
+      "openLinkUrlPrefixes": [
+        "https://app.getsharedcontacts.com/",
+        "https://contacts.google.com/"
+      ]
+    },
+    "drive": {
+      "onItemsSelectedTrigger": {
+        "runFunction": "onDriveItemsSelected"
+      }
+    }
+  }
+}
